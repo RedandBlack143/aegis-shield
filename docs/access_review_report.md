@@ -1,45 +1,28 @@
-# IAM & Access Review Report (Task 5)
-**Review Date:** 30 Sep 2026
+### Aegis-Shield Phase 1: Access Review Report
 
-## Executive Summary
-An automated audit of the `users_review` database against the Aegis Shield Policy Pack revealed significant violations: 6 active leavers, 5 dormant accounts, 2 undocumented shared accounts, and widespread Privilege Creep (non-IT staff holding ADMIN roles without MFA).
+| User ID | Rule(s) Broken | Evidence | Risk Rating | Recommended Action |
+| :--- | :--- | :--- | :--- | :--- |
+| **U-0116** | Leaver Still Active | Status: Resigned (Exit 2026-06-03) | High | Disable account immediately |
+| **U-0152** | Leaver Still Active | Status: Resigned (Exit 2026-07-29) | High | Disable account immediately |
+| **U-0565** | Leaver Still Active | Status: Resigned (Exit 2026-04-08) | High | Disable account immediately |
+| **U-0583** | Leaver Still Active | Status: Resigned (Exit 2026-07-31) | High | Disable account immediately |
+| **U-0598** | Leaver Still Active | Status: Resigned (Exit 2026-04-06) | High | Disable account immediately |
+| **U-0630** | Leaver Still Active | Status: Resigned (Exit 2026-06-19) | High | Disable account immediately |
+| **U-0332** | Dormant Account | Last Login: 2026-03-11 (>90 days old) | Medium | Review with manager; disable if no longer required |
+| **U-0420** | Dormant Account | Last Login: 2026-03-03 (>90 days old) | Medium | Review with manager; disable if no longer required |
+| **U-0428** | Dormant Account | Last Login: 2026-03-13 (>90 days old) | Medium | Review with manager; disable if no longer required |
+| **U-0484** | Dormant Account | Last Login: 2026-03-05 (>90 days old) | Medium | Review with manager; disable if no longer required |
+| **U-0615** | Dormant Account | Last Login: 2026-03-02 (>90 days old) | Medium | Review with manager; disable if no longer required |
+| **U-9001** | Shared Account | Name: (shared account), Emp ID: Blank | High | Identify owner; replace with service account/API key or disable |
+| **U-0099** | ADMIN_NO_MFA | Genuine admin with MFA switched off | Critical | Enforce MFA immediately |
+| **U-0267** | Admin Without MFA & Role Creep | Role: ADMIN (Support), MFA: N | Critical | Enforce MFA immediately or revoke Admin privileges |
+| **U-0554** | Admin Without MFA & Role Creep | Role: ADMIN (Support), MFA: N | Critical | Enforce MFA immediately or revoke Admin privileges |
+| **U-0597** | Admin Without MFA & Role Creep | Role: ADMIN (Support), MFA: N | Critical | Enforce MFA immediately or revoke Admin privileges |
+| **U-9002** | Shared Account, No MFA & Role Creep | Name: (shared account), Role: ADMIN, MFA: N | Critical | Identify owner; replace with service account/API key or disable |
 
-## 1. Active Leavers (Critical Risk)
-*Rule Broken: Terminated employee accounts must be disabled within 24 hours of their exit date.*
-* **kalpana.gowda** (Left 2026-06-03, but is_active=Y)
-* **deepak.ansari** (Left 2026-07-29, but is_active=Y)
-* **vivek.mukherjee2** (Left 2026-04-08, but is_active=Y)
-* **hari.sundaram** (Left 2026-07-31, but is_active=Y)
-* **anjali.das** (Left 2026-04-06, but is_active=Y)
-* **lavanya.subramanian** (Left 2026-06-19, but is_active=Y)
-**Action:** Disable immediately. 
+### Missed Items & Validation Notes
 
-## 2. Shared / Generic Accounts (High Risk)
-*Rule Broken: Accounts must be provisioned individually; no shared accounts.*
-* **payroll.shared@znova-demo.example**
-* **admin.backup@znova-demo.example**
-**Action:** Disable these accounts. Provision individual named accounts for the payroll team and backup administrators.
-
-## 3. Admins Without MFA & Privilege Creep (High Risk)
-*Rule Broken: Admin role is for IT/Security only; Admins must use MFA.*
-* **sanjay.kumar** (Role is ADMIN but works in Finance & Accounts. MFA=N)
-* **vijay.ramesh** (Role is ADMIN but works in Human Resources)
-* **rajesh.patel** (Role is ADMIN but works in Customer Support. MFA=N)
-* **girish.kamath** (Role is ADMIN but works in Customer Support. MFA=N)
-* **ekta.murthy** (Role is ADMIN but works in Customer Support. MFA=N)
-**Action:** Revoke the ADMIN role from these business users immediately and enforce MFA on the remaining IT administrators.
-
-## 4. Dormant Accounts (Medium Risk)
-*Rule Broken: Accounts unused for 90 days must be reviewed.*
-* **aishwarya.dsouza** (Last login 2026-03-11)
-* **kabir.saxena** (Last login 2026-03-03)
-* **dhruv.george** (Last login 2026-03-13)
-* **omkar.kapoor** (Last login 2026-03-05)
-* **karthik.naik** (Last login 2026-03-02)
-**Action:** Contact their respective managers. Suspend accounts if no longer required.
-
----
-
-### The "Think for yourself" Question
-**Should a person who left the company have their account disabled the same day? What if their manager needs the files?**
-Yes, the account must be disabled (authentication blocked) on the exact day of termination to prevent insider threats. If a manager needs access to their files, IT should transfer data ownership or grant the manager delegated access to the disabled user's OneDrive/mailbox, rather than leaving the former employee's login credentials active.
+*   **Over-flagged Role Creep:** U-0107 (Human Resources) was previously flagged as a Role Creep violation. The vault omits this user, indicating that HR is considered a legitimate Admin owner in this environment.
+*   **Classification Nuance (Genuine Admin):** The vault labels U-0099 (Finance & Accounts) strictly as `ADMIN_NO_MFA`, noting it is a "Genuine admin with MFA switched off." I initially flagged U-0099 for Role Creep by interpreting the 'IT and security owners only' rule too strictly without accounting for departmental system owners.
+*   **Violation Priority:** The vault classifies U-9002 exclusively as a `SHARED_ACCOUNT`. While this account also violated MFA and Role rules, the root cause (a generic account with no accountability) supersedes the other violations.
+*   **Incident Escalation:** The vault explicitly notes that the 6 active leaver accounts were actually used after exit. This detail elevates the finding from a simple administrative oversight to an active security incident.
