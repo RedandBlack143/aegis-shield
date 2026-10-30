@@ -1,0 +1,121 @@
+# Nmap 7.991 scan initiated Fri Oct 30 08:05:05 2026 as: /usr/lib/nmap/nmap --privileged -sV -p- -oN /home/kali/aegis-shield/reports/nmap_scan.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0000020s latency).
+Not shown: 65530 closed tcp ports (reset)
+PORT      STATE SERVICE     VERSION
+3000/tcp  open  ppp?
+33369/tcp open  http        Golang net/http server
+33443/tcp open  ssl/unknown
+33721/tcp open  ssl/unknown
+34349/tcp open  ssl/unknown
+5 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port3000-TCP:V=7.991%I=7%D=10/30%Time=6AE48801%P=x86_64-pc-linux-gnu%r(
+SF:GetRequest,28B7,"HTTP/1\.1\x20200\x20OK\r\nAccess-Control-Allow-Origin:
+SF:\x20\*\r\nX-Content-Type-Options:\x20nosniff\r\nX-Frame-Options:\x20SAM
+SF:EORIGIN\r\nFeature-Policy:\x20payment\x20'self'\r\nX-Recruiting:\x20/#/
+SF:jobs\r\nAccept-Ranges:\x20bytes\r\nCache-Control:\x20public,\x20max-age
+SF:=0\r\nLast-Modified:\x20Fri,\x2030\x20Oct\x202026\x2011:09:48\x20GMT\r\
+SF:nETag:\x20W/\"2700-1a18c8068f3\"\r\nContent-Type:\x20text/html;\x20char
+SF:set=UTF-8\r\nContent-Length:\x209984\r\nVary:\x20Accept-Encoding\r\nDat
+SF:e:\x20Fri,\x2030\x20Oct\x202026\x2012:05:21\x20GMT\r\nConnection:\x20cl
+SF:ose\r\n\r\n<!--\n\x20\x20~\x20Copyright\x20\(c\)\x202014-2026\x20Bjoern
+SF:\x20Kimminich\x20&\x20the\x20OWASP\x20Juice\x20Shop\x20contributors\.\n
+SF:\x20\x20~\x20SPDX-License-Identifier:\x20MIT\n\x20\x20-->\n\n<!doctype\
+SF:x20html>\n<html\x20lang=\"en\"\x20data-beasties-container>\n<head>\n\x2
+SF:0\x20<meta\x20charset=\"utf-8\">\n\x20\x20<title>OWASP\x20Juice\x20Shop
+SF:</title>\n\x20\x20<meta\x20name=\"description\"\x20content=\"Probably\x
+SF:20the\x20most\x20modern\x20and\x20sophisticated\x20insecure\x20web\x20a
+SF:pplication\">\n\x20\x20<meta\x20name=\"viewport\"\x20content=\"width=de
+SF:vice-width,\x20initial-scale=1\">\n\x20\x20<link\x20rel=\"preconnect\"\
+SF:x20href=\"htt")%r(Help,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnec
+SF:tion:\x20close\r\n\r\n")%r(NCP,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r
+SF:\nConnection:\x20close\r\n\r\n")%r(HTTPOptions,EA,"HTTP/1\.1\x20204\x20
+SF:No\x20Content\r\nAccess-Control-Allow-Origin:\x20\*\r\nAccess-Control-A
+SF:llow-Methods:\x20GET,HEAD,PUT,PATCH,POST,DELETE\r\nVary:\x20Access-Cont
+SF:rol-Request-Headers\r\nContent-Length:\x200\r\nDate:\x20Fri,\x2030\x20O
+SF:ct\x202026\x2012:05:21\x20GMT\r\nConnection:\x20close\r\n\r\n")%r(RTSPR
+SF:equest,EA,"HTTP/1\.1\x20204\x20No\x20Content\r\nAccess-Control-Allow-Or
+SF:igin:\x20\*\r\nAccess-Control-Allow-Methods:\x20GET,HEAD,PUT,PATCH,POST
+SF:,DELETE\r\nVary:\x20Access-Control-Request-Headers\r\nContent-Length:\x
+SF:200\r\nDate:\x20Fri,\x2030\x20Oct\x202026\x2012:05:21\x20GMT\r\nConnect
+SF:ion:\x20close\r\n\r\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port33369-TCP:V=7.991%I=7%D=10/30%Time=6AE487FC%P=x86_64-pc-linux-gnu%r
+SF:(GenericLines,67,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x
+SF:20text/plain;\x20charset=utf-8\r\nConnection:\x20close\r\n\r\n400\x20Ba
+SF:d\x20Request")%r(GetRequest,8F,"HTTP/1\.0\x20404\x20Not\x20Found\r\nDat
+SF:e:\x20Fri,\x2030\x20Oct\x202026\x2012:05:16\x20GMT\r\nContent-Length:\x
+SF:2019\r\nContent-Type:\x20text/plain;\x20charset=utf-8\r\n\r\n404:\x20Pa
+SF:ge\x20Not\x20Found")%r(HTTPOptions,8F,"HTTP/1\.0\x20404\x20Not\x20Found
+SF:\r\nDate:\x20Fri,\x2030\x20Oct\x202026\x2012:05:16\x20GMT\r\nContent-Le
+SF:ngth:\x2019\r\nContent-Type:\x20text/plain;\x20charset=utf-8\r\n\r\n404
+SF::\x20Page\x20Not\x20Found")%r(RTSPRequest,67,"HTTP/1\.1\x20400\x20Bad\x
+SF:20Request\r\nContent-Type:\x20text/plain;\x20charset=utf-8\r\nConnectio
+SF:n:\x20close\r\n\r\n400\x20Bad\x20Request")%r(Help,67,"HTTP/1\.1\x20400\
+SF:x20Bad\x20Request\r\nContent-Type:\x20text/plain;\x20charset=utf-8\r\nC
+SF:onnection:\x20close\r\n\r\n400\x20Bad\x20Request")%r(SSLSessionReq,67,"
+SF:HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/plain;\x20c
+SF:harset=utf-8\r\nConnection:\x20close\r\n\r\n400\x20Bad\x20Request")%r(F
+SF:ourOhFourRequest,8F,"HTTP/1\.0\x20404\x20Not\x20Found\r\nDate:\x20Fri,\
+SF:x2030\x20Oct\x202026\x2012:05:31\x20GMT\r\nContent-Length:\x2019\r\nCon
+SF:tent-Type:\x20text/plain;\x20charset=utf-8\r\n\r\n404:\x20Page\x20Not\x
+SF:20Found")%r(LPDString,67,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nContent
+SF:-Type:\x20text/plain;\x20charset=utf-8\r\nConnection:\x20close\r\n\r\n4
+SF:00\x20Bad\x20Request")%r(SIPOptions,67,"HTTP/1\.1\x20400\x20Bad\x20Requ
+SF:est\r\nContent-Type:\x20text/plain;\x20charset=utf-8\r\nConnection:\x20
+SF:close\r\n\r\n400\x20Bad\x20Request")%r(Socks5,67,"HTTP/1\.1\x20400\x20B
+SF:ad\x20Request\r\nContent-Type:\x20text/plain;\x20charset=utf-8\r\nConne
+SF:ction:\x20close\r\n\r\n400\x20Bad\x20Request")%r(OfficeScan,A3,"HTTP/1\
+SF:.1\x20400\x20Bad\x20Request:\x20missing\x20required\x20Host\x20header\r
+SF:\nContent-Type:\x20text/plain;\x20charset=utf-8\r\nConnection:\x20close
+SF:\r\n\r\n400\x20Bad\x20Request:\x20missing\x20required\x20Host\x20header
+SF:");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port33443-TCP:V=7.991%T=SSL%I=7%D=10/30%Time=6AE4881E%P=x86_64-pc-linux
+SF:-gnu%r(GetRequest,794,"HTTP/1\.1\x20200\x20OK\r\nPragma:\x20no-cache\r\
+SF:nCache-Control:\x20no-cache,\x20no-store,\x20must-revalidate\r\nContent
+SF:-Security-Policy:\x20default-src\x20'none';\x20script-src\x20'self';\x2
+SF:0connect-src\x20'self';\x20child-src\x20'self';\x20img-src\x20'self'\x2
+SF:0data:;\x20font-src\x20'self'\x20data:;\x20style-src\x20'self'\r\nAcces
+SF:s-Control-Allow-Methods:\x20GET,POST,OPTIONS\r\nAccess-Control-Allow-He
+SF:aders:\x20ZAP-Header\r\nX-Frame-Options:\x20DENY\r\nX-XSS-Protection:\x
+SF:201;\x20mode=block\r\nX-Content-Type-Options:\x20nosniff\r\nX-Clacks-Ov
+SF:erhead:\x20GNU\x20Terry\x20Pratchett\r\nContent-Length:\x201420\r\nCont
+SF:ent-Type:\x20text/html\r\n\r\n<!DOCTYPE\x20html>\n<html\x20lang=\"en\">
+SF:\n<head>\n\t<title>Welcome\x20to\x20the\x20HUD</title>\n\t<link\x20href
+SF:=\"tutorial\.css\"\x20rel=\"stylesheet\"\x20type=\"text/css\"\x20/>\n\t
+SF:<script\x20src=\"Tutorial\.js\"></script>\x20\n</head>\n<body>\n<div\x2
+SF:0class=\"roundContainer\">\n\t<h1>Welcome\x20to\x20the\x20HUD</H1>\n\tT
+SF:he\x20HUD\x20is\x20a\x20completely\x20new\x20way\x20to\x20interact\x20w
+SF:ith\x20ZAP\.<br>\n\tIt\x20overlays\x20security\x20information\x20on\x20
+SF:top\x20of\x20the\x20application\x20you\x20are\x20test")%r(HTTPOptions,7
+SF:94,"HTTP/1\.1\x20200\x20OK\r\nPragma:\x20no-cache\r\nCache-Control:\x20
+SF:no-cache,\x20no-store,\x20must-revalidate\r\nContent-Security-Policy:\x
+SF:20default-src\x20'none';\x20script-src\x20'self';\x20connect-src\x20'se
+SF:lf';\x20child-src\x20'self';\x20img-src\x20'self'\x20data:;\x20font-src
+SF:\x20'self'\x20data:;\x20style-src\x20'self'\r\nAccess-Control-Allow-Met
+SF:hods:\x20GET,POST,OPTIONS\r\nAccess-Control-Allow-Headers:\x20ZAP-Heade
+SF:r\r\nX-Frame-Options:\x20DENY\r\nX-XSS-Protection:\x201;\x20mode=block\
+SF:r\nX-Content-Type-Options:\x20nosniff\r\nX-Clacks-Overhead:\x20GNU\x20T
+SF:erry\x20Pratchett\r\nContent-Length:\x201420\r\nContent-Type:\x20text/h
+SF:tml\r\n\r\n<!DOCTYPE\x20html>\n<html\x20lang=\"en\">\n<head>\n\t<title>
+SF:Welcome\x20to\x20the\x20HUD</title>\n\t<link\x20href=\"tutorial\.css\"\
+SF:x20rel=\"stylesheet\"\x20type=\"text/css\"\x20/>\n\t<script\x20src=\"Tu
+SF:torial\.js\"></script>\x20\n</head>\n<body>\n<div\x20class=\"roundConta
+SF:iner\">\n\t<h1>Welcome\x20to\x20the\x20HUD</H1>\n\tThe\x20HUD\x20is\x20
+SF:a\x20completely\x20new\x20way\x20to\x20interact\x20with\x20ZAP\.<br>\n\
+SF:tIt\x20overlays\x20security\x20information\x20on\x20top\x20of\x20the\x2
+SF:0application\x20you\x20are\x20test");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port33721-TCP:V=7.991%T=SSL%I=7%D=10/30%Time=6AE4881E%P=x86_64-pc-linux
+SF:-gnu%r(GetRequest,E,"HTTP/1\.0\x200\r\n\r\n")%r(HTTPOptions,E,"HTTP/1\.
+SF:0\x200\r\n\r\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port34349-TCP:V=7.991%T=SSL%I=7%D=10/30%Time=6AE4881E%P=x86_64-pc-linux
+SF:-gnu%r(GetRequest,36,"HTTP/1\.1\x20200\r\nContent-Length:\x200\r\nConne
+SF:ction:\x20close\r\n\r\n")%r(HTTPOptions,36,"HTTP/1\.1\x20200\r\nContent
+SF:-Length:\x200\r\nConnection:\x20close\r\n\r\n");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Oct 30 08:06:42 2026 -- 1 IP address (1 host up) scanned in 97.11 seconds
