@@ -48,3 +48,9 @@ Copy one block per working day.
 **Doing next:** Task 9 (Testing the application against common attack categories).
 **Blocked by:** Basic terminal navigation. Got temporarily stuck in the `nano` editor trying to save the daily log, and then had to figure out the exact `mv` command syntax to properly rename my evidence screenshot and move it into the `evidence/` folder.
 **One thing I learned:** Encryption at rest protects against physical theft of data, but it doesn't protect against application-layer attacks like SQL injection.
+
+**Date:** Day 9
+**Done today:** Completed Task 9 (OWASP Top 10 assessment). Built a comprehensive test plan and recorded 8 findings mapped to Day 2 STRIDE models. Manually exploited Juice Shop to capture evidence, specifically bypassing the admin login using SQL Injection (`' OR 1=1--`) and accessing the restricted `/ftp` directory via forced browsing to expose sensitive documents like acquisitions.md.
+**Doing next:** Task 10 (Comparing manual results with automated vulnerability scanners).
+**Blocked by:** Getting JWT tokens to decode properly in Burp; had to install the JSON Web Tokens extension to cleanly modify the header to "Alg: None".
+**One thing I learned:** Broken Access Control is often the easiest to exploit because it relies on human logic errors rather than complex code manipulation.
