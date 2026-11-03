@@ -54,3 +54,9 @@ Copy one block per working day.
 **Doing next:** Task 10 (Comparing manual results with automated vulnerability scanners).
 **Blocked by:** Getting JWT tokens to decode properly in Burp; had to install the JSON Web Tokens extension to cleanly modify the header to "Alg: None".
 **One thing I learned:** Broken Access Control is often the easiest to exploit because it relies on human logic errors rather than complex code manipulation.
+
+Date: Day 10
+Done today: Executed automated scanning using Nmap for port discovery and OWASP ZAP for active spidering and fuzzing against the Juice Shop target. Triaged the ZAP report findings, confirming True Positives like SQL Injection, Missing Anti-clickjacking Headers, and CORS misconfigurations, while suppressing false positives like Unix Timestamp disclosure.Doing next: Task 11 (Manual Proof of Concepts).Blocked by: Sifting through the large ZAP report to filter out the noise took careful manual review.One thing I learned: Automated scanners are excellent for catching misconfigurations and low-hanging fruit, but human triage is mandatory to validate findings and eliminate false positives.
+
+Date: Day 11
+Done today: Completed Task 11 by manually reproducing SQL Injection (Authentication Bypass), DOM XSS, and Broken Access Control vulnerabilities. Captured evidence screenshots and authored Task11_Prove_It.md with root causes, developer fixes, and business impacts. Committed and pushed all documentation to GitHub under the phase-3 tag.Doing next: Task 12 (Finalizing Phase 3 Reporting).Blocked by: Navigating directly to the BAC administration URL threw a 403 Forbidden error initially. Solved by authenticating as an admin via SQL injection first before forcing the route.One thing I learned: Visual evidence is critical in VAPT reporting; capturing the payload and the server's response in a single screenshot provides undeniable proof for developers.
