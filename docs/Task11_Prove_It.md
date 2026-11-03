@@ -30,3 +30,7 @@ Write an automated integration test that attempts to send a `GET` request to the
 
 **Business Impact**
 If a payroll system suffers from this flaw, a standard employee could simply guess or discover the URL for the administrative payroll dashboard. They could navigate directly to it and view executive salaries, alter their own hourly pay rate, or approve their own fraudulent bonus requests, completely undermining organizational hierarchy and financial controls.
+
+
+Prioritization in a Payroll Product
+I would fix the SQL Injection (Authentication Bypass) first.Defense: SQL Injection represents a catastrophic failure of the system's "front door." While XSS requires actively tricking an administrator into clicking a malicious link, and Broken Access Control often requires an attacker to at least have a standard employee account first, the SQLi authentication bypass allows an entirely anonymous, external attacker to instantly log in as an administrator. In a payroll environment, this grants immediate, unauthenticated access to modify salary data and redirect direct deposits, leading to instant financial theft.
