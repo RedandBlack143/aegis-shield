@@ -1,0 +1,12 @@
+--- 1. Generating Normal Logs ---
+[+] Log Added: admin performed VIEW_SALARY
+[+] Log Added: admin performed UPDATE_SALARY
+
+[*] Starting Integrity Check...
+[+] Integrity Verified: All logs are secure.
+
+--- 2. Simulating Malicious Tampering ---
+--- 3. Running the Integrity Checker ---
+
+[*] Starting Integrity Check...
+[!] ALERT: Data tampering detected at ID 2!
