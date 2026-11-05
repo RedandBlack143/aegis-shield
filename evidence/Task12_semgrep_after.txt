@@ -1,0 +1,62 @@
+                   
+                   
+┌─────────────────┐
+│ 6 Code Findings │
+└─────────────────┘
+                                                                              
+  [36m[22m[24m  05_Lab_and_Samples/code_review_sample/payroll_portal/app.py[0m
+    ❯❱ python.flask.security.audit.render-template-string.render-template-string
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Found a template created with string formatting. This is susceptible to server-side template
+          injection and cross-site scripting attacks.                                                 
+          Details: https://sg.run/8yjE                                                                
+                                                                                                      
+           21┆ return render_template_string("<h1>Results for " + request.args.get("q", "") + "</h1>")
+   
+    ❯❱ python.django.security.injection.raw-html-format.raw-html-format
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally       
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a   
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates                     
+          (`django.shortcuts.render`) which will safely render HTML instead.                                 
+          Details: https://sg.run/oYj1                                                                       
+                                                                                                             
+           21┆ return render_template_string("<h1>Results for " + request.args.get("q", "") + "</h1>")
+   
+    ❯❱ python.flask.security.injection.raw-html-concat.raw-html-format
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally       
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a   
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates                     
+          (`flask.render_template`) which will safely render HTML instead.                                   
+          Details: https://sg.run/Pb7e                                                                       
+                                                                                                             
+           21┆ return render_template_string("<h1>Results for " + request.args.get("q", "") + "</h1>")
+   
+   ❯❯❱ python.flask.security.insecure-deserialization.insecure-deserialization
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected the use of an insecure deserialization library in a Flask route. These libraries are prone
+          to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try 
+          to avoid serializing whole objects. Consider instead using a serializer such as JSON.              
+          Details: https://sg.run/N45z                                                                       
+                                                                                                             
+           28┆ return str(pickle.loads(request.data))
+   
+    ❯❱ python.lang.security.deserialization.pickle.avoid-pickle
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the
+          serialized data could be manipulated to run arbitrary code. Instead, consider serializing the       
+          relevant data as JSON or a similar text-based serialization format.                                 
+          Details: https://sg.run/OPwB                                                                        
+                                                                                                              
+           28┆ return str(pickle.loads(request.data))
+   
+    ❯❱ python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Running flask app with host 0.0.0.0 could expose the server publicly.
+          Details: https://sg.run/eLby                                         
+                                                                               
+           30┆ app.run(host="0.0.0.0", debug=False)
+

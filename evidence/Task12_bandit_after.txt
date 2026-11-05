@@ -1,0 +1,80 @@
+Run started:2026-11-05 07:10:21.681682+00:00
+
+Test results:
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle
+   Location: 05_Lab_and_Samples/code_review_sample/payroll_portal/app.py:2:0
+1	# TRAINING SAMPLE for AS-12 (Secure Code Review). It is deliberately insecure. DO NOT deploy it. All secrets below are fake.
+2	import sqlite3, hashlib, pickle, os
+3	from flask import Flask, request, render_template_string, send_file, session
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'supersecret123'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: 05_Lab_and_Samples/code_review_sample/payroll_portal/app.py:5:17
+4	app = Flask(__name__)
+5	app.secret_key = "supersecret123"
+6	DB = sqlite3.connect("payroll.db", check_same_thread=False)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: 05_Lab_and_Samples/code_review_sample/payroll_portal/app.py:8:24
+7	AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
+8	AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+9	def hash_password(p): return hashlib.md5(p.encode()).hexdigest()
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: 05_Lab_and_Samples/code_review_sample/payroll_portal/app.py:9:29
+8	AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+9	def hash_password(p): return hashlib.md5(p.encode()).hexdigest()
+10	@app.route("/login", methods=["POST"])
+
+--------------------------------------------------
+>> Issue: [B301:blacklist] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+   Severity: Medium   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b301-pickle
+   Location: 05_Lab_and_Samples/code_review_sample/payroll_portal/app.py:28:15
+27	def import_data():
+28	    return str(pickle.loads(request.data))
+29	if __name__ == "__main__":
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: 05_Lab_and_Samples/code_review_sample/payroll_portal/app.py:30:17
+29	if __name__ == "__main__":
+30	    app.run(host="0.0.0.0", debug=False)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 29
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 3
+		Medium: 2
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 3
+		High: 3
+Files skipped (0):
