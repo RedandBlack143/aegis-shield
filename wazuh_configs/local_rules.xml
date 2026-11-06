@@ -14,4 +14,19 @@
     <match>UPDATE_SALARY</match>
     <description>CRITICAL: Unauthorized salary modification detected.</description>
   </rule>
+  <!-- Password Spraying: 1 IP failing against many accounts -->
+  <rule id="100007" level="12" frequency="10" timeframe="300">
+    <if_matched_sid>100001</if_matched_sid>
+    <same_source_ip />
+    <different_field name="target_user" />
+    <description>CRITICAL: Password spraying attack detected from a single IP across multiple accounts.</description>
+  </rule>
+
+  <!-- Impossible Travel: Same user, multiple countries, short time -->
+  <rule id="100008" level="12" frequency="2" timeframe="600">
+    <if_matched_sid>31100</if_matched_sid>
+    <same_field name="target_user" />
+    <different_field name="srcip" />
+    <description>CRITICAL: Impossible travel detected. Same user logged in from different IPs within 10 minutes.</description>
+  </rule>
 </group>
