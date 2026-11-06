@@ -1,0 +1,17 @@
+<group name="custom_detections,">
+  <rule id="100001" level="10">
+    <decoded_as>custom-csv</decoded_as>
+    <match>FAILED_LOGIN</match>
+    <description>Brute force attack detected: Multiple failed logins.</description>
+  </rule>
+  <rule id="100002" level="12">
+    <decoded_as>custom-csv</decoded_as>
+    <match>EXPORT_FULL_PAYROLL</match>
+    <description>CRITICAL: A user has exported the entire payroll database.</description>
+  </rule>
+  <rule id="100003" level="12">
+    <decoded_as>custom-csv</decoded_as>
+    <match>UPDATE_SALARY</match>
+    <description>CRITICAL: Unauthorized salary modification detected.</description>
+  </rule>
+</group>
