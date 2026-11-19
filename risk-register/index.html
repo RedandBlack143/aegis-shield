@@ -1,0 +1,1066 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="WorkforceOS Security Evidence, Risk Register, Policies and Detections">
+      
+      
+      
+        <link rel="canonical" href="https://redandblack143.github.io/aegis-shield/risk-register/">
+      
+      
+        <link rel="prev" href="../findings/">
+      
+      
+        <link rel="next" href="../policies/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Risk Register - Aegis-Shield Security Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-4-task-16-risk-register-summary-compliance-mapping" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Aegis-Shield Security Hub" class="md-header__button md-logo" aria-label="Aegis-Shield Security Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Aegis-Shield Security Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Risk Register
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RedandBlack143/aegis-shield" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Executive Summary
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../findings/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Findings
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Risk Register
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../detections/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Detections
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../hosting-and-safety/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hosting & Safety
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Aegis-Shield Security Hub" class="md-nav__button md-logo" aria-label="Aegis-Shield Security Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Aegis-Shield Security Hub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RedandBlack143/aegis-shield" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Executive Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Register
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-risk-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Risk Register
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-compliance-mapping-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Compliance Mapping Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-top-5-business-risks-executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Top 5 Business Risks (Executive Summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-think-for-yourself-tie-breaker-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Think For Yourself: Tie-Breaker Strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosting-and-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting & Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-risk-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Risk Register
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-compliance-mapping-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Compliance Mapping Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-top-5-business-risks-executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Top 5 Business Risks (Executive Summary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-think-for-yourself-tie-breaker-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Think For Yourself: Tie-Breaker Strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="phase-4-task-16-risk-register-summary-compliance-mapping">Phase 4 - Task 16: Risk Register Summary &amp; Compliance Mapping</h1>
+<p><strong>Candidate:</strong> Prem Kumar N | <strong>Track:</strong> CyberSecurity</p>
+<p><em>Disclaimer: The compliance mappings and risk evaluations in this document are for educational and learning purposes only. They do not constitute professional legal or regulatory advice.</em></p>
+<h2 id="1-risk-register">1. Risk Register</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk ID</th>
+<th style="text-align: left;">Risk (what could go wrong)</th>
+<th style="text-align: left;">Asset</th>
+<th style="text-align: left;">Likelihood (1-5)</th>
+<th style="text-align: left;">Impact (1-5)</th>
+<th style="text-align: left;">Score</th>
+<th style="text-align: left;">Rating</th>
+<th style="text-align: left;">Existing controls</th>
+<th style="text-align: left;">Treatment (mitigate/accept/transfer/avoid)</th>
+<th style="text-align: left;">Owner</th>
+<th style="text-align: left;">Due</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">R-01</td>
+<td style="text-align: left;">SQL Injection (SQLi) authentication bypass on administrative dashboard</td>
+<td style="text-align: left;">Web Application (Juice Shop)</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">None (Backend fails to parameterize input)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Lead Developer</td>
+<td style="text-align: left;">2026-11-15</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-02</td>
+<td style="text-align: left;">Terminated employees (Active Leavers) retaining active IAM credentials</td>
+<td style="text-align: left;">IAM System / Active Directory</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">Manual HR review process (failing)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">IT Identity Admin</td>
+<td style="text-align: left;">2026-11-12</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-03</td>
+<td style="text-align: left;">Missing JWT Signature validation enabling identity spoofing</td>
+<td style="text-align: left;">API Gateway</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">Basic token presence check only</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Backend API Lead</td>
+<td style="text-align: left;">2026-11-18</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-04</td>
+<td style="text-align: left;">DOM XSS in Search Bar allowing session hijacking</td>
+<td style="text-align: left;">Frontend UI</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"><strong>Medium</strong></td>
+<td style="text-align: left;">None (No output encoding)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Frontend Eng</td>
+<td style="text-align: left;">2026-11-14</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-05</td>
+<td style="text-align: left;">Broken Access Control (Standard user accessing admin pages directly)</td>
+<td style="text-align: left;">Web Application Core</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">UI element hiding (Insufficient)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Security Architect</td>
+<td style="text-align: left;">2026-11-16</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-06</td>
+<td style="text-align: left;">Hardcoded AWS/API secrets embedded in public source code</td>
+<td style="text-align: left;">GitHub Repository</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">Semgrep scans (Phase 3 control)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">DevSecOps Lead</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-07</td>
+<td style="text-align: left;">CORS Wildcard (*) misconfiguration leading to cross-origin data theft</td>
+<td style="text-align: left;">API Server</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;"><strong>Medium</strong></td>
+<td style="text-align: left;">Default web framework config</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Backend API Lead</td>
+<td style="text-align: left;">2026-11-14</td>
+<td style="text-align: left;">Open</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-08</td>
+<td style="text-align: left;">Silent database tampering of payroll records (No audit trail)</td>
+<td style="text-align: left;">Financial Database</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><strong>Medium</strong></td>
+<td style="text-align: left;">Hash-chained logs (Phase 3 control)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Database Admin (DBA)</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-09</td>
+<td style="text-align: left;">Insecure Deserialization via Python pickle objects</td>
+<td style="text-align: left;">Python Backend Service</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><strong>Medium</strong></td>
+<td style="text-align: left;">Bandit scans (Phase 3 control)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Backend Eng</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-10</td>
+<td style="text-align: left;">Cleartext storage of highly sensitive PII and Payroll data at rest</td>
+<td style="text-align: left;">Financial Database</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">Fernet encryption script (Phase 2)</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Database Admin (DBA)</td>
+<td style="text-align: left;">2026-11-20</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-11</td>
+<td style="text-align: left;">Intentional vulnerable test lab exposure to physical LAN network</td>
+<td style="text-align: left;">Docker Host (Kali)</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;"><strong>Medium</strong></td>
+<td style="text-align: left;">Localhost binding (127.0.0.1) in compose file</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">Security Tester</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-12</td>
+<td style="text-align: left;">Lack of defined Incident Response SLAs leading to prolonged containment</td>
+<td style="text-align: left;">Security Operations</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"><strong>Medium</strong></td>
+<td style="text-align: left;">New IR playbooks with 30 min SLA</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">CISO</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-13</td>
+<td style="text-align: left;">Mass payroll data exfiltration occurs completely undetected</td>
+<td style="text-align: left;">Financial Database</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">Wazuh SIEM Rule 100002</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">SOC Analyst</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-14</td>
+<td style="text-align: left;">Zombie services (Apache) conflicting with critical ports during deployment</td>
+<td style="text-align: left;">Docker Host</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><strong>Low</strong></td>
+<td style="text-align: left;">Systemctl disable applied</td>
+<td style="text-align: left;">Accept</td>
+<td style="text-align: left;">SysAdmin</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: left;">Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;">R-15</td>
+<td style="text-align: left;">Missing Multi-Factor Authentication (MFA) on Admin accounts</td>
+<td style="text-align: left;">IAM System</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;"><strong>High</strong></td>
+<td style="text-align: left;">Password complexity rules only</td>
+<td style="text-align: left;">Mitigate</td>
+<td style="text-align: left;">IT Identity Admin</td>
+<td style="text-align: left;">2026-11-25</td>
+<td style="text-align: left;">Open</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-compliance-mapping-table">2. Compliance Mapping Table</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Control Implemented</th>
+<th style="text-align: left;">ISO 27001 Theme</th>
+<th style="text-align: left;">Privacy Principle (India DPDP 2023 / GDPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. Fernet AES Encryption (data_protection.py)</td>
+<td style="text-align: left;">Cryptography (A.10)</td>
+<td style="text-align: left;">Data Security &amp; Confidentiality</td>
+</tr>
+<tr>
+<td style="text-align: left;">2. Pytest RBAC Unit Test Suite</td>
+<td style="text-align: left;">Access Control (A.9)</td>
+<td style="text-align: left;">Purpose Limitation &amp; Data Minimization</td>
+</tr>
+<tr>
+<td style="text-align: left;">3. SHA-256 Hash-Chained Audit Logs</td>
+<td style="text-align: left;">Logging &amp; Monitoring (A.12.4)</td>
+<td style="text-align: left;">Accountability &amp; Integrity</td>
+</tr>
+<tr>
+<td style="text-align: left;">4. JWT Signature Validation Rules</td>
+<td style="text-align: left;">System &amp; App Access Control</td>
+<td style="text-align: left;">Data Security</td>
+</tr>
+<tr>
+<td style="text-align: left;">5. Parameterized SQL Queries</td>
+<td style="text-align: left;">Secure System Engineering (A.14)</td>
+<td style="text-align: left;">Integrity &amp; Confidentiality</td>
+</tr>
+<tr>
+<td style="text-align: left;">6. Semgrep SAST Scanning</td>
+<td style="text-align: left;">Secure Development (A.14.2)</td>
+<td style="text-align: left;">Security by Design</td>
+</tr>
+<tr>
+<td style="text-align: left;">7. Docker Network Isolation (127.0.0.1)</td>
+<td style="text-align: left;">Network Security (A.13.1)</td>
+<td style="text-align: left;">Data Security</td>
+</tr>
+<tr>
+<td style="text-align: left;">8. Wazuh SIEM Mass-Export Detection</td>
+<td style="text-align: left;">Information Security Incident Mgmt (A.16)</td>
+<td style="text-align: left;">Accountability &amp; Breach Notification</td>
+</tr>
+<tr>
+<td style="text-align: left;">9. Offboarding IAM Script/Audit</td>
+<td style="text-align: left;">Human Resource Security (A.7)</td>
+<td style="text-align: left;">Storage Limitation / Right to Erasure</td>
+</tr>
+<tr>
+<td style="text-align: left;">10. CORS Policy Configuration</td>
+<td style="text-align: left;">System Acquisition &amp; Maintenance (A.14)</td>
+<td style="text-align: left;">Data Confidentiality</td>
+</tr>
+<tr>
+<td style="text-align: left;">11. Incident Response Playbooks (30m SLA)</td>
+<td style="text-align: left;">Incident Management (A.16.1)</td>
+<td style="text-align: left;">Breach Notification</td>
+</tr>
+<tr>
+<td style="text-align: left;">12. Password Complexity Policies</td>
+<td style="text-align: left;">User Authentication (A.9.2)</td>
+<td style="text-align: left;">Data Security</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-top-5-business-risks-executive-summary">3. Top 5 Business Risks (Executive Summary)</h2>
+<p><strong>1. Hardcoded AWS/API secrets embedded in public source code (Score: 25 - High)</strong>
+* <em>What would change the rating:</em> Implementing automated pre-commit hooks (like <code>detect-secrets</code> or GitHooks) to prevent developers from committing secrets in the first place would reduce the likelihood from 5 to 1.</p>
+<p><strong>2. SQL Injection (SQLi) authentication bypass on administrative dashboard (Score: 25 - High)</strong>
+* <em>What would change the rating:</em> Enforcing strict Object-Relational Mapping (ORM) and parameterized queries framework-wide would eliminate the vulnerability, dropping the likelihood to 1.</p>
+<p><strong>3. Terminated employees (Active Leavers) retaining active IAM credentials (Score: 20 - High)</strong>
+* <em>What would change the rating:</em> Integrating the HR offboarding system directly with Active Directory for automated, zero-touch credential revocation would reduce the likelihood from 4 to 1.</p>
+<p><strong>4. Missing Multi-Factor Authentication (MFA) on Admin accounts (Score: 20 - High)</strong>
+* <em>What would change the rating:</em> Enforcing hardware-based MFA (e.g., FIDO2/YubiKey) or TOTP for all administrative access would drastically reduce the likelihood of credential stuffing/phishing success from 4 to 1.</p>
+<p><strong>5. Missing JWT Signature validation enabling identity spoofing (Score: 20 - High)</strong>
+* <em>What would change the rating:</em> Updating the API gateway middleware to strictly require and validate cryptographic signatures on all tokens would drop the likelihood of spoofing to 1.</p>
+<h2 id="4-think-for-yourself-tie-breaker-strategy">4. Think For Yourself: Tie-Breaker Strategy</h2>
+<p><strong>Question:</strong> <em>Two risks have the same score. How do you decide which to treat first?</em></p>
+<p><strong>Answer:</strong> When two risks share the exact same numeric score (e.g., both are a 20), I prioritize them based on <strong>Impact</strong>. A risk with a Likelihood of 4 and Impact of 5 (Score 20) is treated <em>before</em> a risk with a Likelihood of 5 and Impact of 4 (Score 20). If the impacts are also identical, the tie is broken by evaluating <strong>Compliance/Regulatory Fines</strong> (e.g., a data breach violating India's DPDP Act takes precedence) and <strong>Velocity</strong> (how fast the risk could materialize into a business disruption).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
