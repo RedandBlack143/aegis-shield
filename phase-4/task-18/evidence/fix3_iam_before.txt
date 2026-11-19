@@ -1,0 +1,20 @@
+Auditing: iam_users_before.csv
+  [HIGH]     U-0116: Active leaver account
+  [HIGH]     U-0152: Active leaver account
+  [HIGH]     U-0565: Active leaver account
+  [HIGH]     U-0583: Active leaver account
+  [HIGH]     U-0598: Active leaver account
+  [HIGH]     U-0630: Active leaver account
+  [MEDIUM]   U-0332: Dormant account (>90 days)
+  [MEDIUM]   U-0420: Dormant account (>90 days)
+  [MEDIUM]   U-0428: Dormant account (>90 days)
+  [MEDIUM]   U-0484: Dormant account (>90 days)
+  [MEDIUM]   U-0615: Dormant account (>90 days)
+  [CRITICAL] U-9001: Shared account without ownership
+  [CRITICAL] U-0099: Admin account without MFA
+  [CRITICAL] U-0267: Admin account without MFA
+  [CRITICAL] U-0554: Admin account without MFA
+  [CRITICAL] U-0597: Admin account without MFA
+  [CRITICAL] U-9002: Shared account without ownership
+  [CRITICAL] U-9002: Admin account without MFA
+Total Violations Found: 18
