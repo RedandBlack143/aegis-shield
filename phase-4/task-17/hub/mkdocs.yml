@@ -1,0 +1,13 @@
+site_name: Aegis Security Hub
+theme:
+  name: material
+plugins:
+  - search
+nav:
+  - Home: index.md
+  - Findings: findings.md
+  - Risk register: risk-register.md
+  - Policies: policies.md
+  - Detections: detections.md
+  - Sensitive content checklist: sensitive-content.md
+  - Hosting: hosting.md
