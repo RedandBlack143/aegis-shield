@@ -1,0 +1,53 @@
+name: Aegis Shield Automated Security Gate
+
+on:
+  push:
+    branches: [ main, "feat/*" ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Nightly security & dependency audit at 02:00 UTC (07:30 IST)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  security-regression-and-dependency-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install security & test tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install flask werkzeug pytest bandit pip-audit
+
+      - name: Gate 1 - RBAC & IDOR Regression Suite (Pytest)
+        working-directory: phase-4/task-18
+        run: |
+          PYTHONPATH=. APP_MODULE=app_after pytest -v test_rbac_fix5.py
+
+      - name: Gate 2 - IAM Access Hygiene Audit (0 Violations Required)
+        working-directory: phase-4/task-18
+        run: |
+          python3 iam_audit.py iam_users_after.csv | tee iam_ci_output.txt
+          grep -q "Total Violations Found: 0" iam_ci_output.txt
+
+      - name: Gate 3 - Python SAST Check (Bandit Medium/High Blocking)
+        run: |
+          bandit -ll phase-4/task-18/app_after.py
+
+      - name: Gate 4 - Nightly Dependency Vulnerability Scan (pip-audit)
+        continue-on-error: true
+        run: |
+          if [ -f phase-4/task-17/hub/requirements.txt ]; then
+            pip-audit -r phase-4/task-17/hub/requirements.txt
+          else
+            pip-audit
+          fi
