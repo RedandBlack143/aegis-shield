@@ -5,10 +5,13 @@ plugins:
 - search
 nav:
 - Home: index.md
+- Deliverables Index: deliverables.md
 - Findings: findings.md
 - Remediation & Retest: remediation.md
 - Risk register: risk-register.md
 - Policies: policies.md
 - Detections: detections.md
+- Staff Awareness Guide: awareness-guide.md
+- Go-Live Recommendation: go-live-recommendation.md
 - Sensitive content checklist: sensitive-content.md
 - Hosting: hosting.md
