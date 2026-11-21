@@ -1,28 +1,32 @@
 @page {
   size: A4;
-  margin: 18mm 16mm 18mm 16mm;
+  margin: 16mm 15mm 16mm 15mm;
   @bottom-right {
-    content: "Aegis Shield Pentest Report | Page " counter(page) " of " counter(pages);
+    content: "Aegis Shield Penetration Test Report (AS-19) | Page " counter(page) " of " counter(pages);
     font-family: sans-serif;
-    font-size: 8.5pt;
+    font-size: 8pt;
     color: #555;
   }
 }
 body {
   font-family: "DejaVu Sans", Arial, sans-serif;
-  font-size: 9.5pt;
-  line-height: 1.45;
+  font-size: 9.2pt;
+  line-height: 1.42;
   color: #1f2937;
 }
-h1 { font-size: 18pt; color: #0f172a; border-bottom: 2px solid #0f172a; padding-bottom: 5px; margin-top: 0; }
-h2 { font-size: 13pt; color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin-top: 18px; page-break-after: avoid; }
-h3 { font-size: 10.5pt; color: #0f172a; margin-top: 14px; margin-bottom: 4px; page-break-after: avoid; }
-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 8.5pt; }
-th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; word-wrap: break-word; }
+h1 { font-size: 17pt; color: #0f172a; border-bottom: 2px solid #0f172a; padding-bottom: 5px; margin-top: 0; }
+h2 { font-size: 12.5pt; color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin-top: 16px; page-break-after: avoid; }
+h3 { font-size: 10.2pt; color: #0f172a; margin-top: 14px; margin-bottom: 4px; page-break-after: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.3pt; }
+th, td { border: 1px solid #cbd5e1; padding: 4.5px 6px; text-align: left; vertical-align: top; word-wrap: break-word; }
 th { background-color: #0f172a; color: #ffffff; font-weight: bold; }
 tr:nth-child(even) td { background-color: #f8fafc; }
-code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.3pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }
-blockquote { border-left: 3px solid #1e3a8a; margin: 10px 0; padding: 6px 10px; background: #eff6ff; font-size: 9pt; }
+code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: #f1f5f9; border-radius: 3px; }
+code { padding: 1px 3px; }
+pre { padding: 7px 9px; border: 1px solid #cbd5e1; white-space: pre-wrap; }
+blockquote { border-left: 3px solid #1e3a8a; margin: 8px 0; padding: 6px 10px; background: #eff6ff; font-size: 9pt; }
 ul, ol { margin: 4px 0 8px 0; padding-left: 18px; }
 li { margin-bottom: 2px; }
-hr { border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }
+img { display: block; max-width: 92%; max-height: 68mm; width: auto; height: auto; border: 1px solid #94a3b8; margin: 5px 0 8px 0; }
+.page-break { page-break-after: always; }
+hr { border: none; border-top: 1px solid #cbd5e1; margin: 12px 0; }
