@@ -20,9 +20,9 @@
 | **Unusual Payment or Data Requests** | A "CEO" or "Manager" asks for gift cards, urgent bank changes, or employee salary lists. | Call the person back using the official company directory—never the number inside the message. |
 | **Strange Login Links** | A link asks you to sign in again on a page whose web address looks slightly misspelled. | Close the link and type the official Aura Workforce portal address manually into your browser. |
 
-<div class="callout">
-<strong>Golden Rule for Links &amp; Money:</strong> If a message feels rushed, secretive, or unusual, pause for 30 seconds and verify through a second channel (phone call or in-person chat) before taking action.
-</div>
+> 
+**Golden Rule for Links & Money:** If a message feels rushed, secretive, or unusual, pause for 30 seconds and verify through a second channel (phone call or in-person chat) before taking action.
+
 
 ---
 
@@ -36,7 +36,7 @@ A weak or reused password is like using the same cheap key for your house, car, 
 * **Never Share Your Account:** Every employee must use their own individual login. Sharing a username and password hides who made changes and makes it impossible to revoke access cleanly when someone leaves.
 * **Lock Your Screen Every Time:** Press `Win + L` (Windows) or `Ctrl + Cmd + Q` (Mac) whenever you step away from your desk—even for one minute.
 
-<div class="page-break"></div>
+---
 
 ## 3. Multi-Factor Authentication (MFA) — Your Second Lock
 

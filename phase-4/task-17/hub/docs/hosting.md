@@ -28,3 +28,7 @@ Chosen because Render hosts static sites from a **private GitHub repository** fo
 | Publish Directory | `site` |
 
 Only the built `site` folder is served. The rest of the repository, including the vulnerable lab, is not published.
+
+## Live URL
+
+- **Aegis Security Hub:** https://aegis-security-hub-sr39.onrender.com/
